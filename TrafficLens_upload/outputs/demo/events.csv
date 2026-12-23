@@ -1,0 +1,11 @@
+﻿event_id,frame,time_s,track_id,class_name,confidence,line_id,line_name,direction,speed_kmh,overspeed,zone_id,x,y
+1,13,0.52,1,car,0.855,right_gate,Right gate,away,,False,,959.0,417.6
+2,17,0.68,3,car,0.664,left_gate,Left gate,toward,,False,,502.8,432.0
+3,26,1.04,10,car,0.494,left_gate,Left gate,toward,,False,,511.1,432.0
+4,31,1.24,2,truck,0.828,left_gate,Left gate,toward,,False,,311.6,432.0
+5,75,3.0,20,car,0.851,right_gate,Right gate,away,99.0,False,right_speed,946.1,417.6
+6,216,8.64,17,car,0.827,left_gate,Left gate,toward,42.1,False,left_speed,396.1,432.0
+7,354,14.16,37,car,0.804,left_gate,Left gate,toward,40.4,False,left_speed,361.0,432.0
+8,417,16.68,67,car,0.849,right_gate,Right gate,away,116.5,True,right_speed,966.7,417.6
+9,447,17.88,34,truck,0.867,left_gate,Left gate,toward,35.4,False,left_speed,315.7,432.0
+10,490,19.6,66,car,0.765,left_gate,Left gate,toward,33.0,False,left_speed,398.9,432.0

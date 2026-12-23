@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "source": "assets/vehicles_720p.mp4",
+    "source_width": 1280,
+    "source_height": 720,
+    "width": 1280,
+    "height": 720,
+    "fps": 25.0,
+    "duration_s": 21.52,
+    "frames": 538,
+    "model": "yolo11n.pt",
+    "model_label": "YOLO11n",
+    "model_path": "weights\\yolo11n.pt",
+    "tracker": "bytetrack.yaml",
+    "device": "CUDA · RTX 4060",
+    "imgsz": 960,
+    "conf": 0.25,
+    "iou": 0.5,
+    "classes": [
+      "car",
+      "motorcycle",
+      "bus",
+      "truck"
+    ],
+    "infer_time_s": 6.354,
+    "elapsed_s": 13.406,
+    "inference_fps": 84.7,
+    "pipeline_fps": 40.1,
+    "generated_at": "2026-12-23T12:51:06"
+  },
+  "total": 10,
+  "by_direction": {
+    "toward": 7,
+    "away": 3
+  },
+  "by_class": {
+    "car": 8,
+    "motorcycle": 0,
+    "bus": 0,
+    "truck": 2
+  },
+  "line_stats": {
+    "left_gate": {
+      "total": 7,
+      "by_direction": {
+        "toward": 7,
+        "away": 0
+      },
+      "by_class": {
+        "car": 5,
+        "motorcycle": 0,
+        "bus": 0,
+        "truck": 2
+      },
+      "by_direction_class": {
+        "toward": {
+          "car": 5,
+          "motorcycle": 0,
+          "bus": 0,
+          "truck": 2
+        },
+        "away": {
+          "car": 0,
+          "motorcycle": 0,
+          "bus": 0,
+          "truck": 0
+        }
+      }
+    },
+    "right_gate": {
+      "total": 3,
+      "by_direction": {
+        "toward": 0,
+        "away": 3
+      },
+      "by_class": {
+        "car": 3,
+        "motorcycle": 0,
+        "bus": 0,
+        "truck": 0
+      },
+      "by_direction_class": {
+        "toward": {
+          "car": 0,
+          "motorcycle": 0,
+          "bus": 0,
+          "truck": 0
+        },
+        "away": {
+          "car": 3,
+          "motorcycle": 0,
+          "bus": 0,
+          "truck": 0
+        }
+      }
+    }
+  },
+  "speed_stats": {
+    "count": 6,
+    "mean_kmh": 61.1,
+    "median_kmh": 41.3,
+    "p95_kmh": 112.1,
+    "min_kmh": 33.0,
+    "max_kmh": 116.5,
+    "overspeed_count": 1
+  },
+  "event_count": 10,
+  "config": {
+    "model": "yolo11n.pt",
+    "tracker": "bytetrack.yaml",
+    "device": "auto",
+    "imgsz": 960,
+    "conf": 0.25,
+    "iou": 0.5,
+    "classes": [
+      "car",
+      "motorcycle",
+      "bus",
+      "truck"
+    ],
+    "resize_width": 1280,
+    "line_smooth": 0.55,
+    "trail_length": 24,
+    "max_speed_gap_s": 8.0,
+    "draw": {
+      "boxes": true,
+      "labels": true,
+      "trails": true,
+      "hud": true,
+      "ticker": true,
+      "line_labels": true,
+      "speed_refs": true
+    },
+    "lines": [
+      {
+        "id": "left_far",
+        "name": "Speed ref L",
+        "start": [
+          0.29,
+          0.46
+        ],
+        "end": [
+          0.425,
+          0.46
+        ],
+        "count": false,
+        "draw": true,
+        "dashed": true,
+        "color": "#FBBF24",
+        "a2b_label": "A2B",
+        "b2a_label": "B2A",
+        "short_name": "SPEED REF L"
+      },
+      {
+        "id": "left_gate",
+        "name": "Left gate",
+        "start": [
+          0.08,
+          0.6
+        ],
+        "end": [
+          0.42,
+          0.6
+        ],
+        "count": true,
+        "draw": true,
+        "dashed": false,
+        "color": "#22D3EE",
+        "a2b_label": "toward",
+        "b2a_label": "away",
+        "short_name": "LEFT GATE"
+      },
+      {
+        "id": "right_near",
+        "name": "Speed ref R",
+        "start": [
+          0.545,
+          0.7
+        ],
+        "end": [
+          0.99,
+          0.7
+        ],
+        "count": false,
+        "draw": true,
+        "dashed": true,
+        "color": "#FBBF24",
+        "a2b_label": "A2B",
+        "b2a_label": "B2A",
+        "short_name": "SPEED REF R"
+      },
+      {
+        "id": "right_gate",
+        "name": "Right gate",
+        "start": [
+          0.55,
+          0.58
+        ],
+        "end": [
+          0.98,
+          0.58
+        ],
+        "count": true,
+        "draw": true,
+        "dashed": false,
+        "color": "#A78BFA",
+        "a2b_label": "toward",
+        "b2a_label": "away",
+        "short_name": "RIGHT GATE"
+      }
+    ],
+    "speed_zones": [
+      {
+        "id": "left_speed",
+        "first_line": "left_far",
+        "second_line": "left_gate",
+        "distance_m": 22.0,
+        "limit_kmh": 100.0,
+        "name": "Left carriageway speed trap"
+      },
+      {
+        "id": "right_speed",
+        "first_line": "right_near",
+        "second_line": "right_gate",
+        "distance_m": 22.0,
+        "limit_kmh": 100.0,
+        "name": "Right carriageway speed trap"
+      }
+    ]
+  }
+}

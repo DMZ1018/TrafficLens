@@ -1,0 +1,19 @@
+# TrafficLens 依赖清单
+# 注意：PyTorch / torchvision 请先按 README 指引安装 CUDA 版本，本文件不固定 torch，
+# 以免 pip 在 Windows 上默认拉取 CPU 构建。
+ultralytics>=8.3.0
+opencv-python>=4.10
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+PyYAML>=6.0
+imageio-ffmpeg>=0.5
+streamlit>=1.35
+pytest>=8.0
+# 仅生成 docs/实验报告.docx 时需要
+python-docx>=1.1
+
+# 本次实验实测版本（2026-12-23）：
+# torch 2.11.0+cu128, torchvision 0.26.0+cu128, ultralytics 8.4.254,
+# opencv-python 5.1.0.95, numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2,
+# PyYAML 6.0.5, imageio-ffmpeg, streamlit 1.69.0, pytest, python-docx 1.2.0

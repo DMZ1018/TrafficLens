@@ -1,0 +1,75 @@
+# Highway demo configuration for TrafficLens (720p reference frame, normalized coords).
+
+model: yolo11n.pt
+tracker: bytetrack.yaml
+device: auto
+imgsz: 960
+conf: 0.25
+iou: 0.50
+classes: [car, motorcycle, bus, truck]
+resize_width: 1280
+line_smooth: 0.55
+trail_length: 24
+max_speed_gap_s: 8.0
+
+draw:
+  boxes: true
+  labels: true
+  trails: true
+  hud: true
+  ticker: true
+  line_labels: true
+  speed_refs: true
+
+# Two carriageways are monitored independently:
+#  - left carriageway: traffic drives TOWARD the camera (downwards in the frame)
+#  - right carriageway: traffic drives AWAY from the camera (upwards in the frame)
+lines:
+  - id: left_far
+    name: Speed ref L
+    short_name: SPEED REF L
+    start: [0.29, 0.46]
+    end: [0.425, 0.46]
+    count: false
+    dashed: true
+    color: "#FBBF24"
+  - id: left_gate
+    name: Left gate
+    short_name: LEFT GATE
+    start: [0.08, 0.60]
+    end: [0.42, 0.60]
+    color: "#22D3EE"
+    a2b_label: toward
+    b2a_label: away
+  - id: right_near
+    name: Speed ref R
+    short_name: SPEED REF R
+    start: [0.545, 0.70]
+    end: [0.99, 0.70]
+    count: false
+    dashed: true
+    color: "#FBBF24"
+  - id: right_gate
+    name: Right gate
+    short_name: RIGHT GATE
+    start: [0.55, 0.58]
+    end: [0.98, 0.58]
+    color: "#A78BFA"
+    a2b_label: toward
+    b2a_label: away
+
+# Dual virtual-loop speed measurement. distance_m is the field calibration
+# distance between the two lines along the road (adjust for your own camera).
+speed_zones:
+  - id: left_speed
+    name: Left carriageway speed trap
+    first_line: left_far
+    second_line: left_gate
+    distance_m: 22.0
+    limit_kmh: 100.0
+  - id: right_speed
+    name: Right carriageway speed trap
+    first_line: right_near
+    second_line: right_gate
+    distance_m: 22.0
+    limit_kmh: 100.0

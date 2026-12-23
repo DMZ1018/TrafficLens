@@ -1,0 +1,4 @@
+﻿run,model,device_tag,device,frames,imgsz,params_m,weights_mb,pipeline_fps,inference_fps,network_fps,elapsed_s,total_events,toward,away,speed_samples
+YOLO11n · GPU,yolo11n.pt,GPU,CUDA · RTX 4060,150,960,2.62,5.61,49.7,92.3,119.8,3.016,5,3,2,1
+YOLO11s · GPU,yolo11s.pt,GPU,CUDA · RTX 4060,150,960,9.46,19.31,46.7,83.7,105.5,3.212,5,3,2,1
+YOLO11n · CPU,yolo11n.pt,CPU,CPU,150,960,2.62,5.61,16.0,19.9,18.5,9.368,5,3,2,1
